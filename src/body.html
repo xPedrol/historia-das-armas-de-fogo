@@ -1,0 +1,188 @@
+<canvas id="gl" aria-hidden="true"></canvas>
+<div class="grain" aria-hidden="true"></div>
+<div id="progress" aria-hidden="true"></div>
+<div id="labels" aria-hidden="true"><svg id="lblSvg"></svg></div>
+<p class="fire-hint" id="fireHint" aria-hidden="true">Clique na peça para acionar</p>
+<div id="ammo" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+<canvas id="rain" aria-hidden="true"></canvas>
+<canvas id="fxc" aria-hidden="true"></canvas>
+<svg id="fx" aria-hidden="true">
+  <path id="fxWave" fill-rule="evenodd" vector-effect="non-scaling-stroke"/>
+  <g id="fxCopies"></g>
+  <polygon id="fxPage" points=""/><polygon id="fxBand" points=""/><line id="fxFold" vector-effect="non-scaling-stroke"/>
+  <rect id="fxTop"/><rect id="fxBot"/><path id="fxLine" fill="none" vector-effect="non-scaling-stroke"/>
+</svg>
+
+<header class="top">
+  <a class="brand" href="#hero" aria-label="Voltar ao início">Fogo</a>
+  <p class="year" id="year" aria-hidden="true"><span class="c">c.</span><b>850</b></p>
+</header>
+
+<main>
+  <section id="hero" class="sec hero" data-mode="hero">
+   <div class="hero-pin layer">
+    <div class="frame" aria-hidden="true"><span class="pr">Pr. I</span></div>
+    <p class="kicker hero-kicker">Uma história em oito pranchas</p>
+    <div class="hero-stage" id="heroStage" tabindex="0" role="button"
+         aria-label="Gravura 3D de uma arma de pederneira. Arraste ou use as setas para girar; Espaço aciona o mecanismo."></div>
+    <div class="hero-copy">
+      <h1 class="hero-title">A história das armas de fogo</h1>
+      <p class="hero-sub">contada por uma única pergunta: <em>como acender a pólvora na hora certa?</em></p>
+    </div>
+    <p class="scroll-cue" aria-hidden="true">Role <span>↓</span></p>
+   </div>
+  </section>
+
+  <section id="polvora" class="sec pin dark" data-mode="polvora" data-theme="dark" data-year="850" data-approx style="--len:320vh">
+    <div class="layer back"><div class="frame" aria-hidden="true"><span class="pr">Pr. II</span></div></div>
+    <div class="layer front">
+      <div class="era-copy">
+        <p class="kicker">Pr. II · China, c. 850</p>
+        <h2 class="title">Pólvora</h2>
+        <div class="ticks" aria-hidden="true"><i></i><i></i><i></i></div>
+        <div class="beats">
+          <p class="beat" data-beat="0">Alquimistas chineses procuravam um elixir da longa vida. Encontraram uma mistura que queimava depressa demais.</p>
+          <p class="beat" data-beat="1">Salitre, carvão e enxofre. O salitre fornece o oxigênio, o resto é combustível: a pólvora queima sem precisar do ar.</p>
+          <p class="beat" data-beat="2">Por volta de 950 ela vai à guerra na lança de fogo, um tubo de bambu que cospe chamas. Por volta de 1280 vem o canhão de mão, aceso com uma brasa encostada ao ouvido. Falta resolver: como acender no momento certo?</p>
+        </div>
+      </div>
+      <div class="ato-stage still stir" aria-hidden="true"></div>
+    </div>
+  </section>
+
+  <section id="mecha" class="sec pin era lay-mirror" data-mode="mecha" data-year="1450" data-approx style="--len:340vh">
+    <div class="layer back"><div class="frame" aria-hidden="true"><span class="pr">Pr. III</span></div></div>
+    <div class="layer front">
+      <div class="era-copy">
+        <p class="kicker">Pr. III · Europa, c. 1450</p>
+        <h2 class="title">Mecha</h2>
+        <div class="ticks" aria-hidden="true"><i></i><i></i><i></i></div>
+        <div class="beats">
+          <p class="beat" data-beat="0">O arcabuz ganha coronha para apoiar no ombro e uma peça curva, a serpentina, que faz o trabalho da mão.</p>
+          <p class="beat" data-beat="1">A serpentina prende uma mecha, corda que queima devagar. O gatilho a abaixa até a caçoleta, onde uma pitada de pólvora leva o fogo para dentro.</p>
+          <p class="beat" data-beat="2">As duas mãos ficam na arma. Mas a brasa denuncia o atirador à noite e a chuva a apaga.</p>
+        </div>
+      </div>
+      <div class="ato-stage" tabindex="0" role="button" aria-label="Arcabuz de mecha em 3D. Clique ou tecle Espaço para acionar; arraste ou use as setas para girar."></div>
+    </div>
+  </section>
+
+  <section id="pederneira" class="sec pin era lay-clock" data-mode="pederneira" data-year="1610" data-approx style="--len:340vh">
+    <div class="layer back"><div class="frame" aria-hidden="true"><span class="pr">Pr. IV</span></div></div>
+    <div class="layer front">
+      <div class="era-copy">
+        <p class="kicker">Pr. IV · França, c. 1610</p>
+        <h2 class="title">Pederneira</h2>
+        <div class="ticks" aria-hidden="true"><i></i><i></i><i></i></div>
+        <div class="beats">
+          <p class="beat" data-beat="0">Por volta de 1500, relojoeiros alemães criam o fecho de roda: uma roda de aço gira contra a pirita e espirra faíscas. Dispensa a brasa, mas é cara e delicada.</p>
+          <p class="beat" data-beat="1">A pederneira resolve com menos: o cão segura uma lasca de sílex e bate no fuzil, uma chapa de aço que se abre e descobre a caçoleta. A faísca cai na pólvora.</p>
+          <p class="beat" data-beat="2">Um golpe seco basta, sem brasa e sem corda. Na França, por volta de 1610, a forma se fixa.</p>
+        </div>
+      </div>
+      <div class="clock" id="clock" aria-hidden="true"><b>0</b><span>ms</span><em></em></div>
+      <div class="ato-stage" tabindex="0" role="button" aria-label="Arma de pederneira em 3D. Clique ou tecle Espaço para acionar; arraste ou use as setas para girar."></div>
+    </div>
+  </section>
+
+  <section id="teardown" class="sec tl dark" data-mode="teardown" data-theme="dark" data-year="1610" data-approx>
+    <div class="tl-bg" aria-hidden="true"><div class="frame"><span class="pr">Pr. V</span></div><i class="tl-spine"></i></div>
+    <ol class="tl-track">
+      <li class="tl-item" data-step="intro">
+        <p class="kicker">Pr. V · Por dentro</p>
+        <h2 class="title">Peça por peça</h2>
+        <p>Desmontada, a pederneira tem poucas peças grandes. Quase toda a engenharia mora no fecho, do lado direito da arma.</p>
+      </li>
+      <li class="tl-item" data-step="part" data-part="barrel">
+        <span class="tl-n" aria-hidden="true">01</span><h3>Cano</h3>
+        <p>Um tubo de ferro forjado, fechado atrás pela culatra. Aguenta a pressão dos gases e guia o projétil.</p>
+      </li>
+      <li class="tl-item" data-step="part" data-part="stock">
+        <span class="tl-n" aria-hidden="true">02</span><h3>Coronha</h3>
+        <p>Madeira entalhada, quase sempre nogueira. Apoia a arma no ombro, absorve o coice e segura todas as outras peças.</p>
+      </li>
+      <li class="tl-item" data-step="part" data-part="ramrod">
+        <span class="tl-n" aria-hidden="true">03</span><h3>Vareta</h3>
+        <p>Uma haste fina guardada numa canaleta sob o cano. Era a ferramenta que acompanhava a arma para onde ela fosse.</p>
+      </li>
+      <li class="tl-item" data-step="part" data-part="lockplate">
+        <span class="tl-n" aria-hidden="true">04</span><h3>Chapa do fecho</h3>
+        <p>Uma placa de aço presa ao lado da coronha. Atrás dela ficam as molas e a noz, a peça que segura o cão armado.</p>
+      </li>
+      <li class="tl-item" data-step="part" data-part="cock">
+        <span class="tl-n" aria-hidden="true">05</span><h3>Cão e pederneira</h3>
+        <p>O cão prende a lasca de sílex entre duas mandíbulas. Uma mola forte o faz cair num arco curto.</p>
+      </li>
+      <li class="tl-item" data-step="part" data-part="frizzen">
+        <span class="tl-n" aria-hidden="true">06</span><h3>Fuzil e caçoleta</h3>
+        <p>O fuzil é uma chapa de aço em L. A pedra risca a sua face e o empurra para trás, descobrindo a caçoleta logo abaixo.</p>
+      </li>
+      <li class="tl-item" data-step="part" data-part="guard">
+        <span class="tl-n" aria-hidden="true">07</span><h3>Gatilho e guarda-mato</h3>
+        <p>O gatilho solta a noz e libera o cão. O arco de metal em volta evita um disparo por acidente.</p>
+      </li>
+      <li class="tl-item" data-step="assemble">
+        <span class="tl-n" aria-hidden="true">08</span><h3>De volta ao lugar</h3>
+        <p>Cada peça era ajustada à mão para a sua arma. Peças intercambiáveis, feitas em série, só chegam no séc. XIX.</p>
+      </li>
+      <li class="tl-item" data-step="turn">
+        <span class="tl-n" aria-hidden="true">09</span><h3>Pronta</h3>
+        <p>Barata e confiável, a pederneira foi o padrão dos exércitos por mais de dois séculos, das guerras europeias às colônias.</p>
+      </li>
+      <li class="tl-item" data-step="fire">
+        <span class="tl-n" aria-hidden="true">10</span><h3>Fogo</h3>
+        <p>A pedra risca o aço, a faísca cai na caçoleta e o fogo chega à carga: tudo em menos de um décimo de segundo.</p>
+      </li>
+    </ol>
+  </section>
+
+  <section id="revolver" class="sec pin era lay-center" data-mode="revolver" data-year="1836" style="--len:340vh">
+    <div class="layer back"><div class="frame" aria-hidden="true"><span class="pr">Pr. VI</span></div></div>
+    <div class="layer front">
+      <div class="era-copy">
+        <p class="kicker">Pr. VI · Estados Unidos, 1836</p>
+        <h2 class="title">Revólver</h2>
+        <div class="ticks" aria-hidden="true"><i></i><i></i><i></i></div>
+        <div class="beats">
+          <p class="beat" data-beat="0">Por volta de 1820 chega a espoleta: uma cápsula de cobre com um composto que explode com o choque. Sem caçoleta aberta, a chuva quase deixa de importar.</p>
+          <p class="beat" data-beat="1">Em 1836 Samuel Colt patenteia um tambor que gira sozinho cada vez que o cão é armado. Seis câmaras se alinham com o cano, uma de cada vez.</p>
+          <p class="beat" data-beat="2">Nas décadas seguintes, pólvora, projétil e espoleta passam a vir juntos num cartucho de metal. Acaba o ritual de pólvora solta, bucha e vareta.</p>
+        </div>
+      </div>
+      <div class="ato-stage" tabindex="0" role="button" aria-label="Revólver em 3D. Clique ou tecle Espaço para acionar; arraste ou use as setas para girar."></div>
+    </div>
+  </section>
+
+  <section id="ferrolho" class="sec pin era lay-panorama" data-beats="cols" data-mode="ferrolho" data-year="1886" style="--len:340vh">
+    <div class="layer back"><div class="frame" aria-hidden="true"><span class="pr">Pr. VII</span></div></div>
+    <div class="layer front">
+      <div class="era-copy">
+        <p class="kicker">Pr. VII · Europa, 1886</p>
+        <h2 class="title">Ferrolho</h2>
+        <div class="ticks" aria-hidden="true"><i></i><i></i><i></i></div>
+        <div class="beats">
+          <p class="beat" data-beat="0">O ferrolho abre a culatra num gesto só: levantar, puxar, empurrar, baixar. O cartucho vazio salta fora.</p>
+          <p class="beat" data-beat="1">Em 1884 o químico francês Paul Vieille cria a pólvora sem fumaça. O campo de batalha deixa de sumir numa nuvem branca.</p>
+          <p class="beat" data-beat="2">Mais alcance, mais cadência, nenhuma fumaça para revelar quem atira. O séc. XX troca a pergunta "como acender" por "quantas vezes por segundo".</p>
+        </div>
+      </div>
+      <div class="ato-stage" tabindex="0" role="button" aria-label="Fuzil de ferrolho em 3D. Clique ou tecle Espaço para acionar; arraste ou use as setas para girar."></div>
+    </div>
+  </section>
+
+  <section id="final" class="sec final" data-mode="final" data-year="1886">
+    <div class="final-head">
+      <p class="kicker">Pr. VIII · Prancha de conjunto</p>
+      <h2 class="title">Quatro respostas</h2>
+      <p class="final-lede">Quatro mecanismos e a mesma pergunta. Cada resposta tornou o disparo mais rápido, mais certeiro e mais fácil.</p>
+    </div>
+    <div class="plates" id="plates"></div>
+    <div class="final-foot">
+      <p class="closing">É também a história do que essas armas fizeram: impérios, revoluções, caçadas e guerras. Os museus guardam as peças. O resto fica com a memória.</p>
+      <button class="btn" id="btnReplay">Repetir a viagem</button>
+      <p class="disclaimer">Projeto educativo e conceitual. Ilustrações geradas por código, sem reproduzir modelos reais; datas aproximadas.</p>
+    </div>
+  </section>
+</main>
+
+<p class="nogl" role="status">As gravuras em 3D precisam de WebGL 2. O texto continua aqui.</p>
